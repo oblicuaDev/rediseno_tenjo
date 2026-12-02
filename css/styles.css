@@ -590,12 +590,8 @@ main {
 .hero-slider {
   position: relative;
   width: 100%;
-  min-height: 72vh;
-  max-height: 800px;
   overflow: hidden;
   background: var(--verde-oscuro);
-  display: flex;
-  align-items: flex-end;
 }
 
 .hero-slide {
@@ -618,6 +614,7 @@ main {
 }
 
 .hero-slide.activo {
+  position: relative;
   opacity: 1;
 }
 
@@ -1912,10 +1909,6 @@ main {
   }
 
   /* Hero */
-  .hero-slider {
-    min-height: 55vh;
-  }
-
   .hero-overlay {
     padding: 0 0 40px;
   }
@@ -2048,10 +2041,6 @@ main {
 @media (max-width: 480px) {
   .container {
     padding: 0 5px;
-  }
-
-  .hero-slider {
-    min-height: 50vh;
   }
 
   .seccion-iconos {
