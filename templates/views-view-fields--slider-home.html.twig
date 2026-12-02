@@ -3,7 +3,7 @@
 
 {# Intentamos extraer la URI si es un campo de imagen normal #}
 {% if row._entity.field_image.entity.uri.value %}
-  {% set uri = row._entity.field_image.entity.uri.value | image_style('wide') %}
+  {% set uri = row._entity.field_image.entity.uri.value %}
  
 {% endif %}
 
@@ -13,20 +13,22 @@
 
 
 {# 2. Contenedor visual del Slider #}
-<div class="slide-inner" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{{ bg_image }}'); background-size: cover; background-position: center;">
+<div class="slide-inner" style="position: relative; width: 100%;">
+  <img src="{{ bg_image }}" alt="{{ row._entity.title.value }}" style="width: 100%; height: auto; display: block;">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5));"></div>
   
-  <div class="container" style="height: 100%; display: flex; align-items: center; width: 100%; z-index: 2; position: relative;">
+  <div class="container" style="display: flex; align-items: center; width: 100%; z-index: 2; position: absolute; inset: 0;">
     
     <div class="hero-content" style="opacity: 1 !important; visibility: visible !important; transform: none !important; width: 100%; z-index: 5;">
       
       {# Título (Crudo para evitar enlaces automáticos de Drupal) #}
-      <h1 class="hero-title" style="color: #ffffff; margin-bottom: 15px; font-weight: bold; font-size: clamp(2.5rem, 5vw, 4rem);">
+      <h1 class="hero-title" style="color: #ffffff; margin-bottom: 15px; font-weight: bold; font-size: clamp(1.25rem, 4vw, 4rem);">
         {{ row._entity.title.value }}
       </h1>
 
       {# Descripción #}
       {% if row._entity.field_descripcion.value %}
-        <div class="hero-description" style="color: #ffffff; font-size: 1.2rem; margin-bottom: 25px; max-width: 600px;">
+        <div class="hero-description" style="color: #ffffff; font-size: clamp(0.9rem, 1.6vw, 1.2rem); margin-bottom: 25px; max-width: 600px;">
           {{ row._entity.field_descripcion.value|raw }}
         </div>
       {% endif %}
