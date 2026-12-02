@@ -618,6 +618,35 @@ main {
   opacity: 1;
 }
 
+/* Celular: el texto del banner va debajo de la imagen, en una franja verde, para que no la tape ni se salga de ella */
+@media (max-width: 768px) {
+  .slide-inner .slide-degradado {
+    display: none;
+  }
+
+  .slide-inner .slide-texto {
+    position: static !important;
+    display: block !important;
+    padding: 16px 20px 64px;
+    background: var(--verde-oscuro);
+  }
+
+  .slide-inner .hero-title {
+    font-size: 1.25rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  .slide-inner .hero-description {
+    font-size: 0.95rem !important;
+    margin-bottom: 12px !important;
+  }
+
+  .slide-inner .custom-slider-btn a {
+    padding: 8px 18px;
+    font-size: 0.95rem;
+  }
+}
+
 /* Texto sobre el hero */
 .hero-overlay {
   position: relative;
