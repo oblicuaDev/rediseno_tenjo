@@ -620,12 +620,14 @@ main {
 
 /* Celular: el texto del banner va debajo de la imagen, en una franja verde, para que no la tape ni se salga de ella */
 @media (max-width: 768px) {
-  .slide-inner .slide-degradado {
+  .slide-inner .slide-degradado,
+  .hero-slide::after {
     display: none;
   }
 
   .slide-inner .slide-texto {
-    position: static !important;
+    position: relative !important;
+    z-index: 2;
     display: block !important;
     padding: 16px 20px 64px;
     background: var(--verde-oscuro);
