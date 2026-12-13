@@ -32,10 +32,15 @@
     se muestran al revés (Funcionarios primero, luego Contratistas).
     Asume 2 grupos; si se añaden más, corregir el orden en el sort de la Vista.
   #}
-  <div class="container" style="max-width: 1100px; margin: 60px auto 100px auto; padding: 0 20px; display: flex; flex-direction: column-reverse;">
+  <div class="container" style="max-width: 1100px; margin: 60px auto 100px auto; padding: 0 20px;">
+    {% if view.current_display == 'page_1' %}
+      <p style="margin: 0 0 25px 0;">Para más información consulte <a href="https://www1.funcionpublica.gov.co/sigep-web/sigep2/index.xhtml?faces-redirect=true#no-back-button" target="_blank" rel="noopener noreferrer" style="color: var(--verde-oscuro, #1a3c28); font-weight: 700; text-decoration: underline;">SIGEP II</a>.</p>
+    {% endif %}
+    <div style="display: flex; flex-direction: column-reverse;">
 
     {# 'rows' es lo que llama a tus otros archivos Twig para armar los acordeones #}
     {{ rows }}
+    </div>
 
     {# Si la vista no encuentra documentos, muestra esto #}
     {% if not rows %}
