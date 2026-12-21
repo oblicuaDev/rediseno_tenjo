@@ -4,11 +4,13 @@
 #}
 
 {% if title %}
-  <div class="rendicion-accordion">
+  {# Orden por vigencia, la más reciente primero (pedido de Néstor, 21-dic-2026): el año sale del título del grupo #}
+  {% set anio = title|render|striptags|trim|split(' ')|last %}
+  <div class="rendicion-accordion" style="order: {{ anio matches '/^\\d{4}$/' ? 3000 - anio : 9999 }};">
     
     <button class="rendicion-accordion-btn">
       {# Se le agrega la palabra "Vigencia" antes del año que trae Drupal #}
-      <span style="flex: 1;">Vigencia {{ title|render|striptags|trim|replace({'Rendición Cuentas Vigencia 2026': '2026'}) }}</span>
+      <span style="flex: 1;">Vigencia {{ title }}</span>
       <span class="rendicion-chevron">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </span>
@@ -28,7 +30,7 @@
 {% else %}
   
   {# En caso de que haya documentos sin año asignado, se listan por fuera #}
-  <div class="documentos-lista" style="margin-bottom: 20px;">
+  <div class="documentos-lista" style="margin-bottom: 20px; order: 9999;">
     {% for row in rows %}
       {{ row.content }}
     {% endfor %}
