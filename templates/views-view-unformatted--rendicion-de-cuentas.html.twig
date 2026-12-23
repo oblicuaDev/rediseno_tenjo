@@ -5,12 +5,17 @@
 
 {% if title %}
   {# Orden por vigencia, la más reciente primero (pedido de Néstor, 21-dic-2026): el año sale del título del grupo #}
-  {% set anio = title|render|striptags|trim|split(' ')|last %}
-  <div class="rendicion-accordion" style="order: {{ anio matches '/^\\d{4}$/' ? 3000 - anio : 9999 }};">
+  {# Un documento puede tener otras categorías además de la vigencia (p. ej. "Resolución"): el acordeón usa solo la de
+     Rendición de Cuentas, y los grupos con la misma vigencia se juntan en uno (script en views-view--rendicion-de-cuentas) #}
+  {% set texto = title|render|striptags|trim %}
+  {% set partes = texto|split(', ')|filter(p => 'Rendici' in p) %}
+  {% set etiqueta = partes|length ? partes|first|trim : texto %}
+  {% set anio = etiqueta|split(' ')|last %}
+  <div class="rendicion-accordion" data-vigencia="{{ etiqueta }}" style="order: {{ anio matches '/^\\d{4}$/' ? 3000 - anio : 9999 }};">
     
     <button class="rendicion-accordion-btn">
       {# Se le agrega la palabra "Vigencia" antes del año que trae Drupal #}
-      <span style="flex: 1;">Vigencia {{ title }}</span>
+      <span style="flex: 1;">Vigencia {{ etiqueta }}</span>
       <span class="rendicion-chevron">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </span>
