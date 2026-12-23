@@ -61,6 +61,19 @@
     <div class="view-content" style="margin-top: 40px; display: flex; flex-direction: column;">
       {{ rows }}
     </div>
+    {# Junta en un solo acordeón los grupos de la misma vigencia (documentos que además tienen otra categoría) #}
+    <script>
+      (function () {
+        var vistos = {};
+        document.querySelectorAll('.rendicion-accordion[data-vigencia]').forEach(function (acc) {
+          var k = acc.getAttribute('data-vigencia');
+          if (!vistos[k]) { vistos[k] = acc; return; }
+          var destino = vistos[k].querySelector('.documentos-lista');
+          Array.prototype.slice.call(acc.querySelectorAll('.documentos-lista > *')).forEach(function (c) { destino.appendChild(c); });
+          acc.parentNode.removeChild(acc);
+        });
+      })();
+    </script>
 
     {# Paginador (Si aplica) #}
     {% if pager %}
