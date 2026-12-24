@@ -23,8 +23,104 @@
   </div>
 
   <div class="container" style="max-width: 1100px; margin: 50px auto 100px auto; padding: 0 20px;">
-    <div class="content-rich-text">
+        <div class="content-rich-text">
       {{ content.body }}
+    </div>
+
+    {% set programas = [
+      {
+        titulo: 'PROCESO DE OFICIO DE TEJEDURÍA ',
+        parrafos: [
+          'Tiene como objetivo introducir al aprendiz en la tejeduría, fusionando conocimientos ancestrales con enfoques contemporáneos. Busca generar una conexión profunda con su contexto cultural a través de la exploración de materiales y la creación de piezas que reflejen la identidad de los pueblos indígenas y rurales de Tenjo y la región. El tejido unifica, conecta, articula y permite el movimiento; son elementos que trabajan juntos para lograr un fin común.',
+          'El proceso de tejeduría busca capacitar a los estudiantes en el uso de herramientas y técnicas propias de este oficio, incluyendo la creación de muestras textiles, el hilado, el tinturado y el tejido en telar de marco, horizontal y de mesa. Este proceso fortalece la conexión con las tradiciones locales, contribuye a la preservación del patrimonio cultural y permite darles vigencia a prendas y objetos tejidos.'
+        ]
+      },
+      {
+        titulo: 'PROCESO DE OFICIO DE JOYERÍA ',
+        parrafos: [
+          'Un espacio donde se identifica el metal como un elemento conductor que da estructura y comunica. El proceso de joyería se fundamenta en la experimentación técnica, el pensamiento de diseño y la metodología basada en proyectos. Su propósito es desarrollar habilidades manuales, sensibilidad estética y pensamiento creativo a través del trabajo con metal, alambre, filamento y técnicas tradicionales y contemporáneas de la joyería, así como resignificar la práctica de la orfebrería como una actividad de enriquecimiento personal y de transmisión de saberes.',
+          'Enfoque: acompañamiento personalizado, procesos de aprendizaje adaptados, énfasis en la exploración artística y el disfrute del proceso.',
+          'A través de esta iniciativa se busca brindar a los participantes una experiencia de formación que les permita desarrollar habilidades técnicas y creativas en la producción de objetos en metal, ya sean decorativos, artísticos o de joyería, promoviendo su difusión en la comunidad y su valoración como expresión cultural; así se construyen vías que generan impacto en todo su entorno.'
+        ]
+      },
+      {
+        titulo: 'PROCESO DE OFICIO DE CUERO',
+        parrafos: [
+          'Tiene como propósito crear un espacio de exploración y diseño donde las destrezas en el manejo del cuero permitan construir piezas artesanales con identidad, relacionadas con el territorio o con la vida de cada aprendiz. Asimismo, busca identificar conexiones entre la piel y el interior —a partir del vínculo que se genere con el material—, entendiendo que la piel protege, contiene, permite unificar y comunicar.',
+          'El cuero ha sido un material fundamental en las herramientas de nuestros campesinos, como los zurriagos para pastorear, los guantes, las botas y los sopletes para los fogones, así como base para sillas de montar y mobiliario, entre otros. Este oficio, arraigado en nuestro territorio, nos impulsa a investigar nuestra cultura actual y a identificar los usos y aplicaciones del cuero en las actividades de nuestro entorno a través de la creación de piezas de marroquinería.'
+        ]
+      },
+      {
+        titulo: 'PROCESO DE OFICIO DE  CERÁMICA',
+        parrafos: [
+          'Antes de convertirse en cerámica en el horno, existe la arcilla; la arcilla viene de la tierra. La tierra es origen, da soporte y da alimento.',
+          'La cerámica constituye uno de los saberes ancestrales más representativos del territorio muisca y, al mismo tiempo, una práctica artística que dialoga con la contemporaneidad. Su enseñanza dentro de la Escuela de Artes Vivas de Tenjo busca no solo preservar técnicas tradicionales, sino también resignificarlas desde nuevas propuestas creativas que fortalezcan la identidad cultural, por medio de la práctica de técnicas de trabajo con arcilla como el moldeado manual, el torno, la decoración, el esmaltado y la quema. El proceso permite conocer la arcilla y las técnicas básicas para el desarrollo de piezas utilitarias; además, invita a mantener vivo el saber ancestral del trabajo con el barro.'
+        ]
+      },
+      {
+        titulo: 'PROCESO DE OFICIO DE  MADERA ',
+        parrafos: [
+          'Es un espacio que no solo desarrolla habilidades técnicas, sino que también fomenta la expresión artística y la resolución de problemas de manera innovadora. Este proceso formativo tiene como objetivo dotar a los participantes de los conocimientos, competencias y actitudes necesarios para que sean capaces de diseñar, crear y transformar piezas de madera utilizando técnicas tradicionales y modernas, todo ello dentro de un contexto seguro de creatividad y experimentación. Invita a conocer la madera como un material vivo de transformación que da estructura desde su forma natural y busca crear objetos utilitarios que destaquen las cualidades naturales de este material.'
+        ]
+      },
+      {
+        titulo: 'PROCESO DE  TÉCNICA COMPLEMENTARIA DE FIELTRO',
+        parrafos: [
+          'El fieltro agujado es una técnica artesanal que transforma la lana en formas escultóricas mediante el uso de agujas especiales, lo que permite elaborar piezas con volumen y detalle. Su versatilidad no solo posibilita la creación de figuras tridimensionales, sino también la aplicación de fieltro plano sobre tela, una práctica que amplía las posibilidades de uso de esta técnica. En el contexto de Tenjo, un territorio con una fuerte tradición en saberes y prácticas manuales, su enseñanza representa una oportunidad para diversificar y fortalecer las expresiones artesanales locales.'
+        ]
+      },
+      {
+        titulo: 'PROCESO DE  TÉCNICA COMPLEMENTARIA DE CROCHET',
+        parrafos: [
+          'El proceso de tejido en la técnica de crochet invita a crear formas tridimensionales y planas a partir de la profundización en su dominio técnico, la lectura avanzada de patrones y la creación de piezas inspiradas en el territorio. Así, fortalece el diseño propio y la autonomía creativa para expresarse a través del tejido y contar historias locales en cada pieza utilitaria.'
+        ]
+      },
+      {
+        titulo: 'PROCESO DE  TÉCNICA COMPLEMENTARIA DE DOS AGUJAS ',
+        parrafos: [
+          'El proceso de Técnica Complementaria de Tejido con dos agujas, busca fortalecer los saberes artesanales del territorio como práctica cultural, creativa y de identidad, reconociendo el tejido como un lenguaje simbólico que conecta historia, memoria, emoción y comunidad.',
+          'A través del aprendizaje técnico, el cuidado del cuerpo al tejer y la creación de proyectos personales y colectivos, las y los participantes desarrollan habilidades motrices, concentración, creatividad y sentido de pertenencia territorial. El proceso integra referentes culturales locales, pictogramas, flora de la región, poesía y símbolos tradicionales como la ruana; de este modo, promueve espacios de expresión personal, bienestar emocional y circulación cultural en escenarios municipales mediante la creación de objetos utilitarios que cuentan historias tejidas.'
+        ]
+      },
+      {
+        titulo: 'PROCESO TRANSVERSAL  DE DISEÑO Y CREACIÓN',
+        parrafos: [
+          'Un componente transversal del programa de la Escuela de Artes Vivas, Saberes y Oficios Tradicionales de Tenjo es DISEÑO Y CREACIÓN, un espacio destinado a brindar herramientas que fortalezcan el proceso creativo y la comunicación de ideas. Este parte del reconocimiento de la percepción de la forma, mediante herramientas de composición y estructuras de diseño sistémico que impulsan el desarrollo de productos innovadores. Asimismo, integra la relación de la forma, el espacio, el color y el orden en la composición de objetos artesanales, enfocándose en la creación de colecciones y piezas que respondan a una matriz de diseño. De esta manera, el proceso busca respaldar la creatividad e invitar a la proposición de propuestas innovadoras en los diferentes oficios y técnicas que hacen parte del programa.'
+        ]
+      },
+      {
+        titulo: 'CICLO ROTATIVO ',
+        parrafos: [
+          'El ciclo Rotativo es un espacio en el que el aprendiz rota entre los 5 oficios base, (TEJEDURIA, CUEROS, JOYERIA, CERÁMICA Y MADERAS) durante 10 meses, realizando un proyecto de 8 semanas de duración en cada uno de los oficios, en este ciclo el aprendiz adquiere conocimientos introductorios en cada técnica y genera un conocimiento articulado donde los saberes de los oficios se complementan y se unifica en un solo saber artesanal sin importar la técnica y materia prima aplicada.El Ciclo Rotativo tiene el propósito de levantar las barreras del conocimiento, invitando a generar procesos de aprendizaje de forma integral, donde un saber complementa a otro sin importar que provengan de oficios diferentes, es un acercamiento al saber artesanal unificado. Un primer paso para seleccionar una profundización y especialización en alguno se los ofciios base. Y es un espacio que invita a generar dialogos entre los materiales, tecnicas y saberes que permitar crear propuestas innovadoras donde los saberes artesaanles se encuentren y complementen.'
+        ]
+      },
+      {
+        titulo: 'FESTYBA, Encuentro e Intercambio de Saberes y Oficios Artesanales del Territorio',
+        parrafos: [
+          'Uno de los objetivos específicos de la ESCUELA DE ARTES VIVAS, SABERES Y OFICIOS TRADICIONALES DE TENJO es la salvaguarda de los saberes que hacen parte del Patrimonio Cultural Inmaterial (PCI). Invitar a la transmisión y práctica de los saberes artesanales es una de las medidas de protección para mantener vivo este conocimiento y evitar que se pierda cuando los sabedores llegan a una edad avanzada sin haberlo transmitido. La riqueza patrimonial que guardan los saberes artesanales encuentra una vía de protección en la enseñanza, manteniendo activas y vigentes su práctica y su transmisión. Por tal razón, la ESCUELA DE ARTES VIVAS, SABERES Y OFICIOS TRADICIONALES DE TENJO crea FESTYBA, Encuentro e Intercambio de Saberes y Oficios Artesanales del Territorio,  un espacio que invita a artesanos de Tenjo y de diferentes territorios a transmitir y dar a conocer sus saberes artesanales a otras generaciones, manteniendo vivas estas prácticas en una comunidad activa.',
+          'El nombre FesTyba deriva de dos palabras: Festival, entendido como un evento en torno al cual una comunidad celebra y se reúne para conmemorar un elemento o tema con el que se siente identificada; y Tyba, que en lengua muisca quiere decir capitán u orfebre, sabedor de la transformación del metal por medio de su alquimia interior y guía de una comunidad. Por ello, FesTyba nace con el propósito de construir comunidad desde la práctica de los saberes y oficios artesanales.',
+          'FesTyba tiene como propósito consolidar un espacio de intercambio de saberes entre diferentes territorios y Tenjo, que permita posicionar los oficios artesanales como herramientas constructoras de comunidad, donde cada individuo reconozca su rol en la proyección de un futuro armónico y colectivo desde el «saber hacer», y fortalezca la identidad cultural de cada territorio.',
+          'En 2026 se realizó la tercera versión del encuentro: FesTyba, III Encuentro e Intercambio de Saberes y Oficios Artesanales del Territorio «DESCUBRIENDO LOS MATICES ARTESANALES» (Tenjo, 2026), después de dos versiones anteriores: en 2025 se realizó FesTyba, Segundo Encuentro e Intercambio de Saberes y Oficios Artesanales del Territorio «HILOS DE ENCUENTRO» (Tenjo, 2025), y en 2024 se llevó a cabo FesTyba, Primer Encuentro e Intercambio de Saberes y Oficios Artesanales del Territorio'
+        ]
+      }
+    ] %}
+
+    <div style="margin-top: 40px;">
+      {% for programa in programas %}
+        <div class="accordion-item" style="border: 1px solid #EBE9E0; border-radius: 12px; background: #fff; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.02); margin-bottom: 15px;">
+          <button type="button" class="accordion-header" aria-expanded="false" aria-controls="programa-914-{{ loop.index }}" style="width: 100%; text-align: left; display: flex; align-items: center; padding: 20px 25px; cursor: pointer; background: transparent; border: none; font-weight: 800; color: var(--verde-oscuro, #1a3c28); font-size: 1.25rem; gap: 15px;">
+            <span style="flex: 1;">{{ programa.titulo }}</span>
+            <span class="accordion-chevron" aria-hidden="true" style="color: var(--acento, #D4A843); font-size: 1.2rem; transition: transform 0.3s ease;">▼</span>
+          </button>
+          <div id="programa-914-{{ loop.index }}" class="accordion-content" style="padding: 25px; border-top: 1px solid #EBE9E0; background: #FCFAEF;">
+            <div class="acordeon-texto">
+              {% for parrafo in programa.parrafos %}
+                <p style="margin-bottom: 15px;">{{ parrafo }}</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
     </div>
   </div>
 </div>
