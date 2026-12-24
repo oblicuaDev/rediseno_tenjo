@@ -31,5 +31,61 @@
   {# --- CONTENIDO DESDE DRUPAL (body del nodo) --- #}
   <main class="container" style="max-width: 1100px; margin: 60px auto 100px auto; padding: 0 20px; font-family: 'Montserrat', sans-serif;">
     {{ content.body }}
+
+    <style>
+      .pagina-estatica-escuela-formacion .procesos-formacion-botones {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin: 24px 0;
+      }
+      .pagina-estatica-escuela-formacion .procesos-formacion-botones .btn {
+        justify-content: center;
+        text-align: center;
+        white-space: normal;
+        min-width: 0;
+      }
+      @media (max-width: 768px) {
+        .pagina-estatica-escuela-formacion .procesos-formacion-botones {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 480px) {
+        .pagina-estatica-escuela-formacion .procesos-formacion-botones {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+    {% set procesos = [
+      { titulo: 'Procesos de formación transversales', url: '/es/procesos-de-formacion-transversales' },
+      { titulo: 'Juventudes', url: '/es/juventudes' },
+      { titulo: 'Adulto mayor', url: '/es/adulto-mayor' },
+      { titulo: 'Artes plásticas y visuales', url: '/es/artes-plasticas-y-visuales' },
+      { titulo: 'Artes musicales', url: '/es/artes-musicales' },
+      { titulo: 'Artes para la Primera Infancia', url: '/es/artes-para-la-primera-infancia' },
+      { titulo: 'Escuela de artes vivas, saberes y oficios tradicionales', url: '/es/escuela-de-artes-vivas-saberes-y-oficios-tradicionales' }
+    ] %}
+    <div class="procesos-formacion-botones">
+      {% for proceso in procesos %}
+        <a href="{{ proceso.url }}" class="btn btn-primario" target="_blank" rel="noopener noreferrer">{{ proceso.titulo }}<span class="sr-only"> (abre en una pestaña nueva)</span></a>
+      {% endfor %}
+    </div>
+
+    <script>
+      (function () {
+        var pagina = document.querySelector('.pagina-estatica-escuela-formacion');
+        if (!pagina) return;
+        var botones = pagina.querySelector('.procesos-formacion-botones');
+        var titulos = pagina.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6, main p');
+        for (var i = 0; i < titulos.length; i++) {
+          var texto = titulos[i].textContent.replace(/\s+/g, ' ').trim().toUpperCase();
+          if (texto === 'CONOCE LOS PROCESOS DISPONIBLES') {
+            titulos[i].after(botones);
+            break;
+          }
+        }
+      })();
+    </script>
   </main>
 </div>
