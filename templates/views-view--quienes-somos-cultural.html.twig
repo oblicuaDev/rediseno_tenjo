@@ -19,6 +19,18 @@
   }
 </style>
 
+{% if view.preview %}
+  <div class="view-quienes-somos-cultural">
+    <div class="view-content">
+      {{ rows }}
+      {% if not rows %}
+        <div style="padding: 40px; text-align: center; color: #777; border: 1px dashed #ccc; border-radius: 12px;">
+          No hay integrantes registrados en esta sección por el momento.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% else %}
 <div class="view-quienes-somos-cultural">
 
   {# --- HERO VERDE --- #}
@@ -64,3 +76,4 @@
 
   </div>
 </div>
+{% endif %}
